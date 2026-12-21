@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 
 const dados = await (await fetch('boneco/dados.json')).json();
 const NECK = { Neck_Default: 0, Neck_None: -0.075, Neck_Tiny: -0.045, Neck_Short: -0.022, Neck_Long: 0.09, Neck_Giraffe: 0.24 };
@@ -143,6 +144,7 @@ function aplicar() {
   // cores
   for (const [slot, hex] of Object.entries(cor)) (materiais[slot] || []).forEach(m => m.color.set('#' + hex));
   bracos();
+  refazerDesenhos();
   marcar();
 }
 
@@ -171,12 +173,16 @@ let aba = 'Hair';
 const temIcone = new Set(dados.icones);
 function marcar() {
   elAbas.innerHTML = '';
+  { const b = document.createElement('button'); b.textContent = '✏️ Desenhar'; b.className = aba === 'Desenhar' ? 'ativo' : '';
+    b.onclick = () => { aba = 'Desenhar'; marcar(); }; elAbas.appendChild(b); }
   for (const c of cats) {
     const b = document.createElement('button'); b.textContent = ROTULO_CAT[c.id] || c.nome; b.className = c.id === aba ? 'ativo' : '';
     b.onclick = () => { aba = c.id; marcar(); }; elAbas.appendChild(b);
   }
   elPecas.innerHTML = '';
-  const c = cats.find(x => x.id === aba);
+  document.getElementById('desenho').hidden = aba !== 'Desenhar';
+  elPecas.hidden = aba === 'Desenhar';
+  const c = cats.find(x => x.id === aba) || cats[0];
   for (const n of c.itens) {
     const b = document.createElement('button'); b.title = nomeBonito(n); b.className = 'icone' + (escolha[c.id] === n ? ' ativo' : '');
     if (n === '') b.innerHTML = '<span class="nada">⌀</span>';
@@ -245,6 +251,121 @@ document.getElementById('todas').onclick = async () => {
 };
 document.getElementById('aleatorio').onclick = sortear;
 
+
+
+// ================= desenhos: rosto, frente e costas da camisa =================
+const LUGARES = {
+  rosto:  { nome: 'Rosto',          osso: 'Head',  malha: () => pecas.Head_Mesh, lado: 1,  altura: 0.0,  tam: 0.26 },
+  frente: { nome: 'Camisa (frente)', osso: 'Chest', malha: () => pecaVisivel(escolha.Shirt), lado: 1,  altura: -0.02, tam: 0.32 },
+  costas: { nome: 'Camisa (costas)', osso: 'Chest', malha: () => pecaVisivel(escolha.Shirt), lado: -1, altura: -0.02, tam: 0.32 },
+};
+const TAM = 512;
+const quadros = {}, texturas = {}, decais = {};
+for (const k of Object.keys(LUGARES)) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = TAM; quadros[k] = cv;
+  const salvo = localStorage.getItem('meetbox-desenho-' + k);
+  if (salvo) { const im = new Image(); im.onload = () => { cv.getContext('2d').drawImage(im, 0, 0); texturas[k].needsUpdate = true; }; im.src = salvo; }
+  texturas[k] = new THREE.CanvasTexture(cv); texturas[k].colorSpace = THREE.SRGBColorSpace; texturas[k].anisotropy = 4;
+}
+function pecaVisivel(n) {
+  const o = pecas[n]; if (!o) return null;
+  if (o.isMesh) return o;
+  let m = null, tecido = null;
+  o.traverse(x => { if (!x.isMesh) return; m ||= x; if (!tecido && ['Shirt', 'Fur2'].includes(x.material.name)) tecido = x; });
+  return tecido || m;
+}
+let semRosto = localStorage.getItem('meetbox-sem-rosto') === 'sim';
+function refazerDesenhos() {
+  boneco.updateMatrixWorld(true);
+  for (const [k, L] of Object.entries(LUGARES)) {
+    if (decais[k]) { decais[k].parent?.remove(decais[k]); decais[k].geometry.dispose(); decais[k] = null; }
+    const malha = L.malha(), osso = ossos[L.osso];
+    if (!malha || !osso || !malha.visible && !(malha.parent && malha.parent.visible)) continue;
+    // acha a superfície: um raio vindo da frente (ou de trás) em direção ao osso
+    const centro = osso.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, L.altura + (k === 'rosto' ? 0.085 : 0), 0));
+    const de = centro.clone().add(new THREE.Vector3(0, 0, 2 * L.lado));
+    const hit = new THREE.Raycaster(de, new THREE.Vector3(0, 0, -L.lado)).intersectObject(malha, false)[0];
+    const ponto = hit ? hit.point : centro;
+    const giro = new THREE.Euler(0, L.lado > 0 ? 0 : Math.PI, 0);
+    let geo;
+    try { geo = new DecalGeometry(malha, ponto, giro, new THREE.Vector3(L.tam, L.tam, 0.25)); } catch (e) { continue; }
+    const mat = new THREE.MeshStandardMaterial({ map: texturas[k], transparent: true, depthTest: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: 0.8 });
+    const d = new THREE.Mesh(geo, mat); d.renderOrder = 2;
+    cena.add(d); osso.attach(d); decais[k] = d;
+  }
+  // rosto em branco: tira olhos e boca para desenhar o próprio rosto
+  if (semRosto) for (const id of ['Eyes', 'Mouth']) { const n = escolha[id]; if (n && pecas[n]) pecas[n].visible = false; }
+}
+
+// ---------- painel de desenho
+const painel = document.createElement('div'); painel.id = 'desenho'; painel.hidden = true;
+painel.innerHTML = `
+  <div class="lugares"></div>
+  <div class="quadro-caixa"><canvas class="quadro" width="512" height="512"></canvas></div>
+  <div class="ferramentas">
+    <div class="tintas"></div>
+    <div class="linha"><span>Pincel</span><input type="range" min="3" max="60" value="14" class="grossura"></div>
+    <div class="linha">
+      <button class="borracha">🧽 Borracha</button>
+      <button class="desfazer">↩ Desfazer</button>
+      <button class="limpar">🗑 Limpar</button>
+    </div>
+    <label class="opcao"><input type="checkbox" class="semrosto"> Rosto em branco (sem olhos e boca)</label>
+  </div>`;
+elPecas.after(painel);
+const tela = painel.querySelector('.quadro'), ctxTela = tela.getContext('2d');
+let lugar = 'rosto', tinta = '#1b1b20', borracha = false, grossura = 14;
+const historico = { rosto: [], frente: [], costas: [] };
+const TINTAS = ['#1b1b20', '#ffffff', '#e23b4b', '#f28c2e', '#f2c83a', '#3ba55c', '#2743cf', '#4c8df0', '#8a4fd3', '#f07fb5', '#8b5a34', '#9aa0a8'];
+const elLugares = painel.querySelector('.lugares'), elTintas = painel.querySelector('.tintas');
+function desenharLugares() {
+  elLugares.innerHTML = '';
+  for (const [k, L] of Object.entries(LUGARES)) {
+    const b = document.createElement('button'); b.textContent = L.nome; b.className = k === lugar ? 'ativo' : '';
+    b.onclick = () => { lugar = k; desenharLugares(); mostrar(); irPara(k === 'rosto' ? 'rosto' : k === 'costas' ? 'costas' : 'meio'); };
+    elLugares.appendChild(b);
+  }
+  elTintas.innerHTML = '';
+  for (const c of TINTAS) {
+    const b = document.createElement('button'); b.style.background = c; b.className = !borracha && c === tinta ? 'ativo' : '';
+    b.onclick = () => { tinta = c; borracha = false; desenharLugares(); }; elTintas.appendChild(b);
+  }
+  const outra = document.createElement('input'); outra.type = 'color'; outra.value = tinta; outra.title = 'Outra cor';
+  outra.oninput = () => { tinta = outra.value; borracha = false; }; elTintas.appendChild(outra);
+  painel.querySelector('.borracha').classList.toggle('ativo', borracha);
+}
+// o quadro mostra a pele/camisa por baixo para ajudar
+function mostrar() {
+  const base = lugar === 'rosto' ? cor.Skin : cor.Shirt;
+  ctxTela.fillStyle = '#' + (base || 'cccccc'); ctxTela.fillRect(0, 0, TAM, TAM);
+  if (lugar === 'rosto') { ctxTela.strokeStyle = 'rgba(0,0,0,.12)'; ctxTela.setLineDash([8, 8]); ctxTela.beginPath(); ctxTela.arc(TAM / 2, TAM / 2, TAM * 0.42, 0, 7); ctxTela.stroke(); ctxTela.setLineDash([]); }
+  ctxTela.drawImage(quadros[lugar], 0, 0);
+}
+function salvar(k) { texturas[k].needsUpdate = true; try { localStorage.setItem('meetbox-desenho-' + k, quadros[k].toDataURL()); } catch (e) {} }
+let riscando = false, ultimo = null;
+function posicao(e) { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * TAM, (e.clientY - r.top) / r.height * TAM]; }
+function risco(a, b) {
+  const c = quadros[lugar].getContext('2d');
+  c.globalCompositeOperation = borracha ? 'destination-out' : 'source-over';
+  c.strokeStyle = tinta; c.lineWidth = grossura; c.lineCap = c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke();
+  texturas[lugar].needsUpdate = true; mostrar();
+}
+tela.addEventListener('pointerdown', e => {
+  riscando = true; tela.setPointerCapture(e.pointerId);
+  const h = historico[lugar]; h.push(quadros[lugar].getContext('2d').getImageData(0, 0, TAM, TAM)); if (h.length > 30) h.shift();
+  ultimo = posicao(e); risco(ultimo, ultimo);
+});
+tela.addEventListener('pointermove', e => { if (!riscando) return; const p = posicao(e); risco(ultimo, p); ultimo = p; });
+tela.addEventListener('pointerup', () => { if (riscando) { riscando = false; salvar(lugar); } });
+painel.querySelector('.grossura').oninput = e => grossura = +e.target.value;
+painel.querySelector('.borracha').onclick = () => { borracha = !borracha; desenharLugares(); };
+painel.querySelector('.desfazer').onclick = () => { const h = historico[lugar].pop(); if (h) { quadros[lugar].getContext('2d').putImageData(h, 0, 0); salvar(lugar); mostrar(); } };
+painel.querySelector('.limpar').onclick = () => { historico[lugar].push(quadros[lugar].getContext('2d').getImageData(0, 0, TAM, TAM)); quadros[lugar].getContext('2d').clearRect(0, 0, TAM, TAM); salvar(lugar); mostrar(); };
+const caixaSem = painel.querySelector('.semrosto'); caixaSem.checked = semRosto;
+caixaSem.onchange = () => { semRosto = caixaSem.checked; localStorage.setItem('meetbox-sem-rosto', semRosto ? 'sim' : 'nao'); aplicar(); };
+desenharLugares();
+
 // ---------- começa com o Note
 preset(dados.presets.find(p => p.nome === 'Do desenho') || dados.presets[0]);
 irPara('inteiro', true);
@@ -258,3 +379,4 @@ renderer.setAnimationLoop(() => {
   renderer.render(cena, camera);
 });
 window.__boneco = { pecas, ossos, escolha, cor, aplicar, irPara, pontos };
+mostrar();

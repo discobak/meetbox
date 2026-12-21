@@ -42,3 +42,17 @@
 .pecas button.icone.ativo { background: #4b3178; border-color: #b58cff; }
 .pecas .nada { font-size: 34px; color: #8f7fb0; }
 .pecas .nome { font-size: 11px; text-align: center; }
+
+/* desenho */
+#desenho .lugares { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+#desenho button { font-family: Poppins, Arial; font-size: 13px; border: 0; border-radius: 20px; padding: 7px 12px; cursor: pointer; background: #3a2560; color: #e8e2f5; }
+#desenho button.ativo { background: #7a3fd0; color: #fff; }
+.quadro-caixa { background: repeating-conic-gradient(#2e1d4d 0 25%, #36235a 0 50%) 0 0/20px 20px; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.quadro { display: block; width: 100%; aspect-ratio: 1; cursor: crosshair; touch-action: none; }
+.tintas { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; align-items: center; }
+.tintas button { width: 24px; height: 24px; padding: 0 !important; border-radius: 50% !important; border: 2px solid transparent !important; }
+.tintas button.ativo { border-color: #fff !important; transform: scale(1.12); }
+.tintas input[type=color] { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; }
+.ferramentas .linha { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; font-size: 14px; }
+.ferramentas input[type=range] { flex: 1; accent-color: #7a3fd0; }
+[hidden] { display: none !important; }
