@@ -95,3 +95,5 @@ h2 { color: #fff; }
 .som:not(.tocando) .som-nome, .som:not(.tocando) .som-prox { display: none; }
 .som:not(.tocando) { padding-right: 6px; }
 .som.tocando .som-liga { background: #7a3fd0; }
+.botao.laranja { background: #ff8a1f; box-shadow: 0 6px 0 #c25d00; }
+.botao.laranja:hover { box-shadow: 0 3px 0 #c25d00; }
