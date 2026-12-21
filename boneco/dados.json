@@ -1,0 +1,536 @@
+{
+ "presets": [
+  {
+   "nome": "Padrão",
+   "pecas": "",
+   "cores": ""
+  },
+  {
+   "nome": "Do desenho",
+   "pecas": "Head:Head_Round Eyes:Eyes_Thin Mouth:Mouth_Slant Hair:Hair_Drawing Shirt:Shirt_Tank Emblem:Emblem_NoEsc",
+   "cores": "Skin:FFD5B5 Hair:8F613C Shirt:B5B5B5 Emblem:26262C"
+  },
+  {
+   "nome": "Raposa do desenho",
+   "pecas": "Head:Head_Round Neck:Neck_Tiny Eyes:Eyes_Fox Mouth:Mouth_Muzzle Hat:Hat_Headband Emblem:Emblem_Fluff Fur:Fur_Drawing Extra:Extra_Bands Shirt:Shirt_Fur Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:F5BC4A Hat:FF6000 Emblem:26262C Extra:FF6000"
+  },
+  {
+   "nome": "Coelho do desenho",
+   "pecas": "Head:Head_Round Ears:Ears_Bunny Glasses:Glasses_Square Fur:Fur_Patch Shirt:Shirt_FurSpots Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:F2F2F2 Fur2:9FD3F5 Fur3:2743CF"
+  },
+  {
+   "nome": "Raposa",
+   "pecas": "Ears:Ears_Fox Snout:Snout_Fox Tail:Tail_Fox Fur:Fur_Cheeks Shirt:Shirt_FurChest Pants:Pants_Fur Shoes:Shoes_PawsDark Arms:Arms_PawsDark",
+   "cores": "Skin:E8732A"
+  },
+  {
+   "nome": "Cachorro",
+   "pecas": "Ears:Ears_DogDark Snout:Snout_Dog Tail:Tail_Dog Fur:Fur_Patch Extra:Extra_Collar Shirt:Shirt_FurBelly Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:C98B55 Fur3:6B4128 Extra:E23B4B"
+  },
+  {
+   "nome": "Lobo",
+   "pecas": "Ears:Ears_Wolf Snout:Snout_Wolf Tail:Tail_Wolf Fur:Fur_Husky Shirt:Shirt_FurChest Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:7C8490"
+  },
+  {
+   "nome": "Gato",
+   "pecas": "Head:Head_Wide Eyes:Eyes_Light Ears:Ears_Cat Snout:Snout_Cat Tail:Tail_Cat Extra:Extra_Bell Shirt:Shirt_FurBelly Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:3A3A42 Fur3:F2F2F2 Extra:8A4FD3"
+  },
+  {
+   "nome": "Tigre",
+   "pecas": "Ears:Ears_Bear Snout:Snout_Cat Tail:Tail_Tiger Fur:Fur_Stripes Shirt:Shirt_FurStripes Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:E8732A"
+  },
+  {
+   "nome": "Coelho",
+   "pecas": "Head:Head_Round Ears:Ears_Bunny Snout:Snout_Bunny Tail:Tail_Bunny Extra:Extra_Bandana Shirt:Shirt_FurBelly Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:F2F2F2 Extra:4C8DF0"
+  },
+  {
+   "nome": "Urso",
+   "pecas": "Head:Head_Wide Ears:Ears_Bear Snout:Snout_Bear Tail:Tail_Bear Shirt:Shirt_FurBelly Pants:Pants_Fur Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:7C4B30 Fur2:E3BD8A"
+  },
+  {
+   "nome": "Guaxinim",
+   "pecas": "Eyes:Eyes_Light Ears:Ears_Bear Snout:Snout_Fox Tail:Tail_Raccoon Fur:Fur_Mask Shirt:Shirt_FurBelly Pants:Pants_Fur Shoes:Shoes_PawsDark Arms:Arms_PawsDark",
+   "cores": "Skin:9AA0A8"
+  },
+  {
+   "nome": "Coelho do short",
+   "pecas": "Head:Head_Round Eyes:Eyes_Thin Ears:Ears_Bunny Mouth:Mouth_Muzzle Fur:Fur_Patch Emblem:Emblem_Fluff Pants:Pants_Cargo Shoes:Shoes_Paws Arms:Arms_Paws",
+   "cores": "Skin:F2F2F2 Shirt:26262C Pants:111114 Emblem:F4F4F4 Fur3:2743CF Fur2:F7B6CF"
+  }
+ ],
+ "paletas": {
+  "Skin": [
+   "E3BD9F",
+   "F6DCC6",
+   "D09A72",
+   "A9714B",
+   "7C4B30",
+   "54321F",
+   "8FD16A",
+   "7FB8F0",
+   "C79BEA",
+   "FFD5B5",
+   "F5BC4A",
+   "E8732A",
+   "C98B55",
+   "7C8490",
+   "9AA0A8",
+   "3A3A42",
+   "F2F2F2",
+   "F07FB5"
+  ],
+  "Shirt": [
+   "2743CF",
+   "E23B4B",
+   "F28C2E",
+   "F2C83A",
+   "3BA55C",
+   "1FA6A6",
+   "8A4FD3",
+   "F07FB5",
+   "F2F2F2",
+   "26262C",
+   "B5B5B5"
+  ],
+  "Pants": [
+   "2A2735",
+   "3B5B92",
+   "6E7681",
+   "8B6B4A",
+   "4F6B3A",
+   "7A2E3A",
+   "D9D2C3",
+   "F2F2F2",
+   "5B3B8C",
+   "111114"
+  ],
+  "Shoe": [
+   "DDD6E3",
+   "26262C",
+   "E23B4B",
+   "2743CF",
+   "F2C83A",
+   "3BA55C",
+   "F28C2E",
+   "F07FB5",
+   "8A4FD3",
+   "8B6B4A"
+  ],
+  "Hair": [
+   "3B2622",
+   "141216",
+   "7A4A2B",
+   "C98B45",
+   "F1D27A",
+   "C4472D",
+   "9AA0A8",
+   "F07FB5",
+   "4C8DF0",
+   "45B36B",
+   "8F613C"
+  ],
+  "Hat": [
+   "30303C",
+   "E23B4B",
+   "2743CF",
+   "3BA55C",
+   "F2C83A",
+   "F28C2E",
+   "8A4FD3",
+   "F07FB5",
+   "F2F2F2",
+   "8B5A34",
+   "FF6000"
+  ],
+  "Emblem": [
+   "F4F4F4",
+   "26262C",
+   "F2C83A",
+   "E23B4B",
+   "4C8DF0",
+   "3BA55C",
+   "F28C2E",
+   "F07FB5",
+   "8A4FD3"
+  ],
+  "Fur2": [
+   "F7F0E4",
+   "E3BD8A",
+   "FFD98A",
+   "F5BC4A",
+   "9AA0A8",
+   "3A3A42",
+   "F7B6CF",
+   "9FD3F5"
+  ],
+  "Fur3": [
+   "33241F",
+   "6B4128",
+   "1B1B20",
+   "4A4F5C",
+   "F2F2F2",
+   "C4472D",
+   "2743CF",
+   "8A4FD3"
+  ],
+  "Extra": [
+   "FF6000",
+   "E23B4B",
+   "4C8DF0",
+   "3BA55C",
+   "F2C83A",
+   "8A4FD3",
+   "F07FB5",
+   "F2F2F2",
+   "26262C"
+  ],
+  "Back": [
+   "C8402F",
+   "26262C",
+   "2743CF",
+   "3BA55C",
+   "F2C83A",
+   "F28C2E",
+   "8A4FD3",
+   "F07FB5",
+   "F2F2F2"
+  ]
+ },
+ "rotulos": {
+  "Skin": "Cor da pele ou do pelo",
+  "Shirt": "Cor da camisa",
+  "Pants": "Cor da calça",
+  "Shoe": "Cor do calçado",
+  "Hair": "Cor do cabelo",
+  "Hat": "Cor do chapéu",
+  "Emblem": "Cor da estampa",
+  "Fur2": "Barriga, focinho e pontas",
+  "Fur3": "Detalhes escuros",
+  "Extra": "Cor do acessório",
+  "Back": "Cor das costas"
+ },
+ "categorias": [
+  {
+   "id": "Head",
+   "nome": "Cabeça",
+   "prefixos": [],
+   "padrao": "Head_Default",
+   "cor": "Skin"
+  },
+  {
+   "id": "Neck",
+   "nome": "Corpo",
+   "prefixos": [],
+   "padrao": "Neck_Default",
+   "cor": ""
+  },
+  {
+   "id": "Eyes",
+   "nome": "Olhos",
+   "prefixos": [
+    "Eyes_"
+   ],
+   "padrao": "Eyes_Default",
+   "cor": ""
+  },
+  {
+   "id": "Mouth",
+   "nome": "Boca",
+   "prefixos": [
+    "Mouth_"
+   ],
+   "padrao": "Mouth_Smile",
+   "cor": ""
+  },
+  {
+   "id": "Ears",
+   "nome": "Orelhas",
+   "prefixos": [
+    "Ears_"
+   ],
+   "padrao": "",
+   "cor": "Skin Fur2 Fur3"
+  },
+  {
+   "id": "Snout",
+   "nome": "Focinho",
+   "prefixos": [
+    "Snout_"
+   ],
+   "padrao": "",
+   "cor": "Skin Fur2"
+  },
+  {
+   "id": "Fur",
+   "nome": "Pelo",
+   "prefixos": [
+    "Fur_"
+   ],
+   "padrao": "",
+   "cor": "Skin Fur2 Fur3"
+  },
+  {
+   "id": "Hair",
+   "nome": "Cabelo",
+   "prefixos": [
+    "Hair_"
+   ],
+   "padrao": "",
+   "cor": "Hair"
+  },
+  {
+   "id": "Hat",
+   "nome": "Chapéu",
+   "prefixos": [
+    "Hat_",
+    "HatC_"
+   ],
+   "padrao": "",
+   "cor": "Hat"
+  },
+  {
+   "id": "Glasses",
+   "nome": "Óculos",
+   "prefixos": [
+    "Glasses_"
+   ],
+   "padrao": "",
+   "cor": ""
+  },
+  {
+   "id": "Shirt",
+   "nome": "Camisa",
+   "prefixos": [
+    "Shirt"
+   ],
+   "padrao": "Shirt",
+   "cor": "Shirt"
+  },
+  {
+   "id": "Emblem",
+   "nome": "Estampa",
+   "prefixos": [
+    "Emblem_"
+   ],
+   "padrao": "",
+   "cor": "Emblem"
+  },
+  {
+   "id": "Arms",
+   "nome": "Mãos",
+   "prefixos": [
+    "Arms"
+   ],
+   "padrao": "Arms",
+   "cor": "Skin Fur3"
+  },
+  {
+   "id": "Pants",
+   "nome": "Calça",
+   "prefixos": [
+    "Pants"
+   ],
+   "padrao": "Pants",
+   "cor": "Pants"
+  },
+  {
+   "id": "Shoes",
+   "nome": "Calçado",
+   "prefixos": [
+    "Shoes"
+   ],
+   "padrao": "Shoes",
+   "cor": "Shoe"
+  },
+  {
+   "id": "Back",
+   "nome": "Costas",
+   "prefixos": [
+    "Back_"
+   ],
+   "padrao": "",
+   "cor": "Back"
+  },
+  {
+   "id": "Tail",
+   "nome": "Rabo",
+   "prefixos": [
+    "Tail_"
+   ],
+   "padrao": "",
+   "cor": "Skin Fur2 Fur3"
+  },
+  {
+   "id": "Extra",
+   "nome": "Acessório",
+   "prefixos": [
+    "Extra_"
+   ],
+   "padrao": "",
+   "cor": "Extra"
+  }
+ ],
+ "icones": [
+  "Arms",
+  "Arms_4Fingers",
+  "Arms_5Fingers",
+  "Arms_Paws",
+  "Arms_PawsDark",
+  "Back_Backpack",
+  "Back_Cape",
+  "Back_Jetpack",
+  "Back_Wings",
+  "Ears_Bear",
+  "Ears_Bunny",
+  "Ears_Cat",
+  "Ears_Dog",
+  "Ears_DogDark",
+  "Ears_Fox",
+  "Ears_Mouse",
+  "Ears_Wolf",
+  "Emblem_Bolt",
+  "Emblem_Fluff",
+  "Emblem_Heart",
+  "Emblem_NoEsc",
+  "Emblem_One",
+  "Emblem_Smile",
+  "Emblem_Star",
+  "Emblem_Stripe",
+  "Extra_Bandana",
+  "Extra_Bands",
+  "Extra_Bell",
+  "Extra_Collar",
+  "Extra_Wrists",
+  "Eyes_Default",
+  "Eyes_Dizzy",
+  "Eyes_Fox",
+  "Eyes_Happy",
+  "Eyes_Heart",
+  "Eyes_Light",
+  "Eyes_Round",
+  "Eyes_Sleepy",
+  "Eyes_Small",
+  "Eyes_Square",
+  "Eyes_Squint",
+  "Eyes_Star",
+  "Eyes_Thin",
+  "Fur_Cheeks",
+  "Fur_Drawing",
+  "Fur_Husky",
+  "Fur_Mask",
+  "Fur_Panda",
+  "Fur_Patch",
+  "Fur_Stripes",
+  "Glasses_Gold",
+  "Glasses_Heart",
+  "Glasses_Round",
+  "Glasses_Square",
+  "Glasses_Sun",
+  "Glasses_Visor",
+  "Hair_Afro",
+  "Hair_Bob",
+  "Hair_Bun",
+  "Hair_Buzz",
+  "Hair_Curly",
+  "Hair_Drawing",
+  "Hair_Dreads",
+  "Hair_FlatTop",
+  "Hair_Long",
+  "Hair_Messy",
+  "Hair_Mohawk",
+  "Hair_Pigtails",
+  "Hair_Ponytail",
+  "Hair_Smooth",
+  "Hair_Spiky",
+  "Hair_Swept",
+  "HatC_Beanie",
+  "HatC_Cap",
+  "HatC_CapBack",
+  "HatC_Cowboy",
+  "HatC_Top",
+  "Hat_CatEars",
+  "Hat_Crown",
+  "Hat_Halo",
+  "Hat_Headband",
+  "Hat_Headphones",
+  "Hat_Horns",
+  "Hat_Party",
+  "Head_Big",
+  "Head_Chin",
+  "Head_Default",
+  "Head_Pear",
+  "Head_Round",
+  "Head_Small",
+  "Head_Square",
+  "Head_Tall",
+  "Head_Wide",
+  "Mouth_Box",
+  "Mouth_Cat",
+  "Mouth_Fangs",
+  "Mouth_Grin",
+  "Mouth_Line",
+  "Mouth_Muzzle",
+  "Mouth_Oh",
+  "Mouth_Open",
+  "Mouth_Sad",
+  "Mouth_Slant",
+  "Mouth_Smile",
+  "Mouth_Teeth",
+  "Mouth_Tongue",
+  "Mouth_Wavy",
+  "Neck_Default",
+  "Neck_Giraffe",
+  "Neck_Long",
+  "Neck_None",
+  "Neck_Short",
+  "Neck_Tiny",
+  "Pants",
+  "Pants_Cargo",
+  "Pants_Fur",
+  "Pants_Overalls",
+  "Pants_Shorts",
+  "Pants_Skirt",
+  "Pants_Slim",
+  "Shirt",
+  "Shirt_Fur",
+  "Shirt_FurBelly",
+  "Shirt_FurChest",
+  "Shirt_FurStripes",
+  "Shirt_Hoodie",
+  "Shirt_Jacket",
+  "Shirt_Long",
+  "Shirt_Polo",
+  "Shirt_Striped",
+  "Shirt_Tank",
+  "Shoes",
+  "Shoes_Boots",
+  "Shoes_HighTop",
+  "Shoes_Paws",
+  "Shoes_PawsDark",
+  "Shoes_Sandals",
+  "Snout_Beak",
+  "Snout_Bear",
+  "Snout_Bunny",
+  "Snout_Cat",
+  "Snout_Dog",
+  "Snout_Fox",
+  "Snout_Pig",
+  "Snout_Wolf",
+  "Tail_Bear",
+  "Tail_Bunny",
+  "Tail_Cat",
+  "Tail_Dog",
+  "Tail_Fox",
+  "Tail_Raccoon",
+  "Tail_Tiger",
+  "Tail_Wolf"
+ ]
+}

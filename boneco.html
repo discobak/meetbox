@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte seu boneco — Meetbox</title>
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="boneco.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }</script>
+</head>
+<body class="pagina-boneco">
+
+<header class="topo">
+  <a href="index.html" class="marca"><img src="img/icone.png" alt=""> Meetbox</a>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="https://nonicon.itch.io/meetbox" class="botao pequeno">Baixar</a>
+  </nav>
+</header>
+
+<main class="estudio">
+  <aside class="painel esquerda">
+    <h3>Peças</h3>
+    <div id="abas" class="abas"></div>
+    <div id="pecas" class="pecas"></div>
+  </aside>
+
+  <section class="palco">
+    <div id="vista"></div>
+    <div id="carregando">Carregando o boneco…</div>
+    <div class="dica">Arraste para girar · roda do mouse para zoom</div>
+    <div class="camera">
+      <button data-cam="rosto">Close</button>
+      <button data-cam="meio">Meio corpo</button>
+      <button data-cam="inteiro" class="ativo">Inteiro</button>
+      <button data-cam="lado">De lado</button>
+      <button data-cam="costas">De costas</button>
+      <button data-cam="cima">De cima</button>
+    </div>
+  </section>
+
+  <aside class="painel direita">
+    <h3>Cores</h3>
+    <div id="cores"></div>
+    <h3>Fotos</h3>
+    <label class="opcao"><input type="checkbox" id="transparente" checked> Fundo transparente</label>
+    <button id="foto" class="botao cheio">Baixar esta foto</button>
+    <button id="todas" class="botao cheio claro">Baixar todas as fotos</button>
+    <button id="aleatorio" class="botao cheio claro">Sortear boneco 🎲</button>
+  </aside>
+</main>
+
+<script type="module" src="boneco/boneco.js"></script>
+<script src="musica.js"></script>
+</body>
+</html>

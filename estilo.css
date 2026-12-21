@@ -1,0 +1,97 @@
+@font-face { font-family: Poppins; src: url(fontes/Poppins-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Roboto; src: url(fontes/RobotoCondensed-Regular.ttf); }
+
+:root { --azul: #5a2a9c; --azul-escuro: #1c1030; --papelao: #c8925a; --laranja: #ff9a3c; --texto: #1d2433; }
+* { box-sizing: border-box; margin: 0; }
+html {  }
+body { font-family: Roboto, Arial, sans-serif; font-size: 19px; color: #e8ecf5; background: #1c1030; }
+h2, h3, .marca, .botao, nav a, .slogan, .seguir p { font-family: Poppins, Arial, sans-serif; }
+img { display: block; max-width: 100%; }
+
+/* topo */
+.topo { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; background: rgba(28, 16, 48, .78); backdrop-filter: blur(8px); }
+.marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 22px; }
+.marca img { width: 36px; border-radius: 8px; }
+nav { display: flex; align-items: center; gap: 26px; }
+nav a { color: #e8ecf5; text-decoration: none; font-size: 16px; }
+nav a:hover { color: #fff; }
+
+.botao { display: inline-block; background: var(--azul); color: #fff; text-decoration: none; padding: 15px 34px; border-radius: 40px; font-size: 19px; box-shadow: 0 6px 0 #3a1866; transition: transform .15s, box-shadow .15s; }
+.botao:hover { transform: translateY(3px); box-shadow: 0 3px 0 #3a1866; }
+.botao.claro { background: #fff; color: var(--texto); box-shadow: 0 6px 0 #c9c2b5; }
+.botao.pequeno { padding: 8px 20px; font-size: 15px; box-shadow: 0 4px 0 #3a1866; }
+
+/* capa */
+.capa { position: relative; height: 100vh; min-height: 620px; display: grid; place-items: center; overflow: hidden; text-align: center; }
+.capa .fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(3px) brightness(.75); transform: scale(1.05); }
+.capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,16,48,.35), rgba(28,16,48,.15) 40%, rgba(28,16,48,.8)); }
+.capa-conteudo { position: relative; z-index: 1; color: #fff; padding: 0 20px; }
+.logo { width: min(640px, 86vw); margin: 0 auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+.slogan { font-size: 34px; margin-top: 6px; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+.sub { font-size: 21px; opacity: .92; margin: 8px 0 30px; }
+.botoes { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+.versao { margin-top: 22px; font-size: 15px; opacity: .75; }
+
+/* blocos */
+.bloco { padding: 100px 40px; max-width: 1240px; margin: 0 auto; }
+.bloco.escuro { max-width: none; background: var(--azul-escuro); color: #e8ecf5; }
+.bloco.escuro > * { max-width: 1160px; margin-left: auto; margin-right: auto; }
+h2 { font-size: 42px; text-align: center; margin-bottom: 44px; }
+.centro { text-align: center; margin: -24px 0 36px; }
+
+.cartoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.cartao { background: #2a1846; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.08); transition: transform .2s; }
+.cartao:hover { transform: translateY(-6px); }
+.cartao img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+.cartao h3 { font-size: 20px; margin: 16px 18px 6px; }
+.cartao p { margin: 0 18px 20px; font-size: 16px; color: #b9b0cc; }
+
+.mapas { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; }
+.mapas figure { position: relative; border-radius: 16px; overflow: hidden; margin: 0; }
+.mapas .grande { grid-row: span 2; }
+.mapas img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mapas figure:hover img { transform: scale(1.05); }
+.mapas figcaption { position: absolute; left: 0; bottom: 0; right: 0; padding: 30px 20px 14px; background: linear-gradient(transparent, rgba(0,0,0,.7)); color: #fff; font-family: Poppins; font-size: 22px; }
+.nota { text-align: center; margin-top: 26px; opacity: .8; }
+
+.bonecos { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.bonecos img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; background: #3a2560; border: 5px solid #5a2a9c; box-shadow: 0 6px 18px rgba(0,0,0,.12); transition: transform .2s; }
+.bonecos img:hover { transform: translateY(-8px) rotate(-4deg); }
+
+.novidades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.nov { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 28px; }
+.nov h3 { font-size: 26px; margin: 12px 0 8px; color: #fff; }
+.tag { font-family: Poppins; font-size: 13px; padding: 4px 12px; border-radius: 20px; background: #2fb56a; color: #fff; }
+.tag.laranja { background: var(--laranja); }
+.tag.cinza { background: #6b7280; }
+
+.seguir { background: var(--azul); color: #fff; text-align: center; padding: 80px 20px; }
+.seguir p { font-size: 34px; margin-bottom: 18px; }
+.seguir img { width: 340px; margin: 0 auto; transition: transform .2s; }
+.seguir img:hover { transform: scale(1.06); }
+
+footer { background: #120a20; color: #9aa3b5; text-align: center; padding: 34px 20px; font-size: 15px; }
+footer b { color: #fff; }
+.creditos { font-size: 13px; margin-top: 8px; opacity: .7; }
+
+@media (max-width: 900px) {
+  nav a:not(.botao) { display: none; }
+  .cartoes, .novidades { grid-template-columns: 1fr 1fr; }
+  .mapas { grid-template-columns: 1fr; }
+  .mapas .grande { grid-row: auto; }
+}
+
+/* tudo roxo escuro: blocos claros viram um roxo um pouco mais claro */
+.bloco:not(.escuro) { max-width: none; background: #241540; }
+.bloco:not(.escuro) > * { max-width: 1160px; margin-left: auto; margin-right: auto; }
+h2 { color: #fff; }
+.botao.claro { background: #efe9fb; color: #2a1846; box-shadow: 0 6px 0 #9d8cc0; }
+.cartao { box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+
+/* música */
+.som { position: fixed; left: 18px; bottom: 18px; z-index: 40; display: flex; align-items: center; gap: 8px; background: rgba(28,16,48,.88); border: 1px solid rgba(181,140,255,.35); border-radius: 40px; padding: 6px 12px 6px 6px; backdrop-filter: blur(6px); font-family: Poppins, Arial; font-size: 13px; color: #cbbbe8; }
+.som button { border: 0; cursor: pointer; border-radius: 50%; width: 38px; height: 38px; background: #5a2a9c; color: #fff; font-size: 16px; }
+.som .som-prox { width: 30px; height: 30px; background: transparent; color: #cbbbe8; font-size: 14px; }
+.som:not(.tocando) .som-nome, .som:not(.tocando) .som-prox { display: none; }
+.som:not(.tocando) { padding-right: 6px; }
+.som.tocando .som-liga { background: #7a3fd0; }

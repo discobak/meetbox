@@ -1,0 +1,44 @@
+.pagina-boneco { height: 100vh; overflow: hidden; }
+.estudio { display: grid; grid-template-columns: 300px 1fr 280px; height: 100vh; padding-top: 64px; }
+.painel { background: #241540; overflow-y: auto; padding: 18px; }
+.painel h3 { font-size: 17px; color: #fff; margin: 14px 0 10px; }
+.painel h3:first-child { margin-top: 0; }
+
+.prontos { display: flex; flex-wrap: wrap; gap: 6px; }
+.prontos button, .abas button, .pecas button, .camera button {
+  font-family: Poppins, Arial; font-size: 13px; border: 0; border-radius: 20px; padding: 7px 12px; cursor: pointer;
+  background: #3a2560; color: #e8e2f5; transition: background .15s; }
+.prontos button:hover, .abas button:hover, .pecas button:hover, .camera button:hover { background: #4b3178; }
+.abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.abas button.ativo, .pecas button.ativo, .camera button.ativo { background: #7a3fd0; color: #fff; }
+.pecas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pecas button { border-radius: 10px; text-align: left; padding: 9px 10px; }
+
+.palco { position: relative; background: radial-gradient(circle at 50% 40%, #3b2366, #1c1030 70%); }
+#vista { position: absolute; inset: 0; }
+#vista canvas { display: block; cursor: grab; }
+#carregando { position: absolute; inset: 0; display: grid; place-items: center; font-family: Poppins; color: #cbbbe8; pointer-events: none; }
+.dica { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: 14px; color: #a99bc4; pointer-events: none; }
+.camera { position: absolute; bottom: 18px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+.grupo-cor { margin-bottom: 12px; }
+.grupo-cor p { font-size: 13px; color: #b9b0cc; margin-bottom: 6px; }
+.bolinhas { display: flex; flex-wrap: wrap; gap: 5px; }
+.bolinhas button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.bolinhas button.ativo { border-color: #fff; transform: scale(1.12); }
+
+.opcao { display: flex; gap: 8px; align-items: center; font-size: 15px; margin-bottom: 12px; }
+.botao.cheio { display: block; width: 100%; text-align: center; border: 0; cursor: pointer; margin-bottom: 14px; font-size: 16px; padding: 12px; }
+
+@media (max-width: 900px) {
+  .pagina-boneco { height: auto; overflow: auto; }
+  .estudio { grid-template-columns: 1fr; height: auto; }
+  .palco { height: 70vh; order: -1; }
+}
+
+.pecas { grid-template-columns: repeat(3, 1fr); }
+.pecas button.icone { aspect-ratio: 1; padding: 4px; display: grid; place-items: center; border-radius: 12px; border: 2px solid transparent; }
+.pecas button.icone img { width: 100%; height: 100%; object-fit: contain; }
+.pecas button.icone.ativo { background: #4b3178; border-color: #b58cff; }
+.pecas .nada { font-size: 34px; color: #8f7fb0; }
+.pecas .nome { font-size: 11px; text-align: center; }
