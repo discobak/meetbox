@@ -56,3 +56,7 @@
 .ferramentas .linha { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; font-size: 14px; }
 .ferramentas input[type=range] { flex: 1; accent-color: #7a3fd0; }
 [hidden] { display: none !important; }
+
+/* música no canto do palco, sem cobrir o painel */
+.pagina-boneco .som { left: auto; right: 298px; bottom: 70px; }
+@media (max-width: 900px) { .pagina-boneco .som { right: 14px; bottom: 14px; } }
