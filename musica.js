@@ -28,9 +28,15 @@
   audio.onplay = audio.onpause = desenhar;
 
   carregar(); desenhar();
-  // quem já ligou antes continua ouvindo (o navegador só deixa depois do primeiro clique na página)
-  if (localStorage.getItem('meetbox-musica') === 'sim') {
+  // começa ligada, a não ser que a pessoa tenha desligado.
+  // O navegador não deixa tocar som antes de a pessoa mexer na página: aí começa no primeiro clique, tecla ou rolagem.
+  if (localStorage.getItem('meetbox-musica') !== 'nao') {
     tocar();
-    addEventListener('pointerdown', function primeiro() { if (audio.paused && localStorage.getItem('meetbox-musica') === 'sim') tocar(); removeEventListener('pointerdown', primeiro); }, { once: true });
+    const primeiro = (e) => {
+      if (e.target instanceof Element && e.target.closest('.som')) return; // o próprio botão já cuida
+      if (audio.paused && localStorage.getItem('meetbox-musica') !== 'nao') tocar();
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => removeEventListener(e, primeiro));
+    };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, primeiro, { passive: true }));
   }
 })();
